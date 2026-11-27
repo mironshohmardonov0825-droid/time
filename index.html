@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milky Way Countdown</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #75d7ff;
+    --purple: #a78bfa;
+    --white: #f5f7ff;
+}
+
+body {
+    min-height: 100vh;
+    background: #02030a;
+    color: var(--white);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+/* MILKY WAY GALAXY BACKGROUND */
+
+.space {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center,
+        #25204e 0%,
+        #100d2b 30%,
+        #060817 65%,
+        #02030a 100%);
+}
+
+.galaxy {
+    position: absolute;
+    width: 150vw;
+    height: 150vw;
+    max-width: 1800px;
+    max-height: 1800px;
+    left: 50%;
+    top: 50%;
+
+    background:
+        radial-gradient(ellipse at center,
+        transparent 10%,
+        rgba(130,100,255,.05) 20%,
+        rgba(100,160,255,.16) 27%,
+        rgba(210,180,255,.30) 30%,
+        rgba(90,120,255,.15) 34%,
+        transparent 45%);
+
+    transform: translate(-50%, -50%);
+    animation: galaxyRotate 160s linear infinite;
+    filter: blur(2px);
+}
+
+.galaxy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-conic-gradient(
+            transparent 0deg 12deg,
+            rgba(130,160,255,.10) 13deg 15deg,
+            transparent 16deg 28deg
+        );
+
+    mask-image:
+        radial-gradient(ellipse at center,
+        transparent 10%,
+        black 30%,
+        transparent 60%);
+}
+
+@keyframes galaxyRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(-25deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(335deg);
+    }
+}
+
+.stars,
+.stars2 {
+    position: absolute;
+    inset: -100%;
+    width: 300%;
+    height: 300%;
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 100%, transparent),
+        radial-gradient(2px 2px at 30% 50%, #b9dfff 100%, transparent),
+        radial-gradient(1px 1px at 70% 10%, white 100%, transparent),
+        radial-gradient(2px 2px at 90% 80%, #d8c9ff 100%, transparent),
+        radial-gradient(1px 1px at 50% 90%, white 100%, transparent),
+        radial-gradient(1px 1px at 15% 75%, white 100%, transparent);
+
+    background-size: 500px 500px;
+    animation: starMove 120s linear infinite;
+}
+
+.stars2 {
+    opacity: .45;
+    background-size: 300px 300px;
+    animation-duration: 80s;
+    animation-direction: reverse;
+}
+
+@keyframes starMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-500px); }
+}
+
+.nebula {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at 20% 30%,
+        rgba(93,50,180,.18), transparent 35%),
+        radial-gradient(ellipse at 80% 70%,
+        rgba(30,100,180,.15), transparent 40%);
+
+    animation: nebulaPulse 12s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaPulse {
+    from { opacity: .5; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(2,3,12,.38);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 24px 60px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 65px;
+}
+
+.logo {
+    font-family: Orbitron, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.live {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b6c4e5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #63ffb1;
+    box-shadow: 0 0 15px #63ffb1;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.help-button {
+    padding: 10px 17px;
+    border: 1px solid rgba(117,215,255,.4);
+    border-radius: 30px;
+    background: rgba(15,22,48,.65);
+    color: #dcecff;
+    font: 600 11px Inter, sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.help-button:hover {
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(117,215,255,.15);
+}
+
+.hero {
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(30px, 6vw, 70px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1.2;
+
+    background: linear-gradient(
+        120deg,
+        white,
+        #b7dfff,
+        #c4a9ff,
+        white
+    );
+
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: titleGlow 6s linear infinite;
+}
+
+@keyframes titleGlow {
+    to { background-position: 200% center; }
+}
+
+.subtitle {
+    color: #a1a9c7;
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.clock-label {
+    margin-top: 48px;
+    color: #8290b7;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.current-time {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(27px, 5vw, 48px);
+    margin-top: 15px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px rgba(117,215,255,.3);
+    font-variant-numeric: tabular-nums;
+}
+
+.current-date {
+    color: #8d9bbd;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.countdown-title {
+    margin-top: 60px;
+    font-family: Orbitron, sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #c2c9e7;
+}
+
+.target-date {
+    color: var(--purple);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* MAIN COUNTDOWN */
+
+.timer-panel {
+    width: 100%;
+    margin: 40px auto 0;
+    padding: 35px 20px 25px;
+
+    border: 1px solid rgba(150,170,255,.20);
+    border-radius: 20px;
+
+    background:
+        radial-gradient(ellipse at 50% 100%,
+        rgba(100,100,220,.12), transparent 65%),
+        rgba(15,20,45,.62);
+
+    backdrop-filter: blur(15px);
+}
+
+.timer-line {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+
+    gap: clamp(3px, .75vw, 12px);
+
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(12px, 2.75vw, 39px);
+    font-weight: 600;
+    color: #e8f6ff;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+
+    text-shadow: 0 0 20px rgba(117,215,255,.35);
+}
+
+.timer-line .digits {
+    flex: 0 0 auto;
+}
+
+.timer-line .colon {
+    color: #8e9ac6;
+    opacity: .75;
+    font-weight: 400;
+}
+
+.timer-labels {
+    width: 100%;
+    margin: 17px auto 0;
+
+    display: grid;
+    grid-template-columns: 4fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr 3fr;
+
+    color: #8998c2;
+    font-size: clamp(6px, .72vw, 10px);
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+
+.timer-labels span {
+    white-space: nowrap;
+}
+
+/* 9 UNIT BUTTONS */
+
+.unit-selector {
+    margin: 35px auto 0;
+    max-width: 1100px;
+}
+
+.unit-heading {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: #8492b9;
+    margin-bottom: 17px;
+}
+
+.unit-buttons {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.unit-button {
+    min-width: 0;
+    padding: 13px 6px;
+
+    border: 1px solid rgba(150,170,255,.20);
+    border-radius: 11px;
+
+    background: rgba(13,18,42,.66);
+    color: #aeb9dc;
+
+    font-family: Inter, sans-serif;
+    font-size: 11px;
+
+    cursor: pointer;
+    transition: .22s;
+}
+
+.unit-button:hover {
+    border-color: rgba(117,215,255,.65);
+    color: #eaf8ff;
+    background: rgba(70,100,170,.18);
+}
+
+.unit-button.active {
+    color: #f5fbff;
+    border-color: rgba(117,215,255,.75);
+
+    background: linear-gradient(
+        120deg,
+        rgba(45,120,190,.30),
+        rgba(125,75,190,.30)
+    );
+
+    box-shadow: 0 0 22px rgba(117,215,255,.10);
+}
+
+/* TOTAL COUNTDOWN */
+
+.total-countdown {
+    margin: 20px auto 0;
+    padding: 25px 16px;
+
+    border: 1px solid rgba(150,170,255,.17);
+    border-radius: 15px;
+
+    background: rgba(12,16,38,.45);
+    backdrop-filter: blur(10px);
+}
+
+.total-value {
+    font-family: Orbitron, sans-serif;
+    font-size: clamp(24px, 4.5vw, 48px);
+    font-weight: 600;
+    color: #e6f6ff;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 0 25px rgba(117,215,255,.25);
+}
+
+.total-unit {
+    margin-top: 10px;
+    color: #8998c2;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* BUTTON */
+
+.button-area {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.set-button {
+    border: 1px solid rgba(117,215,255,.6);
+    padding: 16px 32px;
+    border-radius: 50px;
+
+    color: white;
+
+    background: linear-gradient(
+        100deg,
+        rgba(40,100,180,.3),
+        rgba(100,60,180,.3)
+    );
+
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.set-button:hover {
+    background: rgba(117,215,255,.15);
+    box-shadow: 0 0 35px rgba(117,215,255,.2);
+    transform: scale(1.03);
+}
+
+/* DATE MODAL */
+
+.modal,
+.help-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0,0,10,.82);
+    backdrop-filter: blur(15px);
+}
+
+.modal.active,
+.help-modal.active {
+    display: flex;
+}
+
+.modal-content,
+.help-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow: auto;
+
+    padding: 32px;
+
+    background: linear-gradient(145deg, #151a38, #090c1d);
+
+    border: 1px solid rgba(117,215,255,.25);
+    border-radius: 20px;
+
+    box-shadow: 0 0 80px rgba(80,80,200,.15);
+}
+
+.modal-content h2,
+.help-content h2 {
+    font-family: Orbitron, sans-serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.modal-content p,
+.help-content p {
+    color: #909cbe;
+    font-size: 13px;
+    margin-bottom: 17px;
+    line-height: 1.8;
+}
+
+.modal-content label {
+    display: block;
+    color: #a7b4d9;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+
+    color: white;
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid rgba(150,170,255,.2);
+    border-radius: 10px;
+
+    font-family: Inter, sans-serif;
+    color-scheme: dark;
+    outline: none;
+}
+
+.modal-content input:focus {
+    border-color: var(--blue);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-button {
+    background: var(--blue);
+    border: none;
+    color: #06101b;
+}
+
+.cancel-button {
+    background: transparent;
+    border: 1px solid #343b60;
+    color: white;
+}
+
+/* HELP WINDOW */
+
+.help-content {
+    position: relative;
+    max-width: 680px;
+}
+
+.help-close {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid rgba(150,170,255,.22);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.04);
+    color: white;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.help-language-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.help-language {
+    padding: 10px 15px;
+
+    border: 1px solid rgba(150,170,255,.2);
+    border-radius: 9px;
+
+    background: rgba(255,255,255,.03);
+    color: #aab8d9;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.help-language.active {
+    color: white;
+    border-color: var(--blue);
+    background: rgba(70,130,200,.2);
+}
+
+.help-copy h3 {
+    color: #eaf6ff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.arrived {
+    display: none;
+    margin-top: 35px;
+
+    color: #63ffb1;
+    font-family: Orbitron, sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 30px #63ffb1;
+}
+
+.arrived.active {
+    display: block;
+}
+
+footer {
+    margin-top: 85px;
+    text-align: center;
+    color: #4f5b80;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .unit-buttons {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .unit-button {
+        font-size: 12px;
+        padding: 13px 8px;
+    }
+
+    .timer-line {
+        font-size: clamp(11px, 2.7vw, 25px);
+        gap: 3px;
+    }
+}
+
+@media(max-width: 600px) {
+    .container {
+        padding: 25px 12px 40px;
+    }
+
+    header {
+        margin-bottom: 45px;
+    }
+
+    .live {
+        display: none;
+    }
+
+    .timer-panel {
+        padding: 24px 7px 18px;
+        border-radius: 13px;
+    }
+
+    .timer-line {
+        gap: 2px;
+        font-size: clamp(9px, 2.55vw, 15px);
+    }
+
+    .timer-labels {
+        font-size: 5px;
+        letter-spacing: 0;
+        margin-top: 12px;
+    }
+
+    .unit-buttons {
+        gap: 7px;
+    }
+
+    .unit-button {
+        font-size: 10px;
+        padding: 12px 4px;
+    }
+
+    .total-countdown {
+        padding: 18px 10px;
+    }
+
+    .set-button {
+        padding: 14px 20px;
+        font-size: 11px;
+    }
+
+    footer {
+        margin-top: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GALAXY BACKGROUND -->
+
+<div class="space">
+    <div class="galaxy"></div>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="nebula"></div>
+</div>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<header>
+    <div class="logo">MILKY<span>WAY</span></div>
+
+    <div class="header-right">
+        <div class="live">
+            <div class="live-dot"></div>
+            LIVE COSMIC TIME
+        </div>
+
+        <button class="help-button" id="openHelp">
+            HELP ?
+        </button>
+    </div>
+</header>
+
+<main class="hero">
+
+    <div class="eyebrow">
+        THE UNIVERSE • TIME • FUTURE
+    </div>
+
+    <h1>TIME IS<br>RELATIVE</h1>
+
+    <p class="subtitle">
+        Koinot cheksiz. Vaqt esa davom etmoqda.<br>
+        Kelajakdagi muhim lahzangizgacha qancha vaqt qoldi?
+    </p>
+
+    <div class="clock-label">
+        CURRENT EARTH TIME
+    </div>
+
+    <div class="current-time" id="currentTime">
+        00:00:00
+    </div>
+
+    <div class="current-date" id="currentDate">
+        Loading...
+    </div>
+
+    <div class="countdown-title">
+        COUNTDOWN TO YOUR FUTURE
+    </div>
+
+    <div class="target-date" id="targetDate">
+        2027-yil 25-avgust • 00:00
+    </div>
+
+    <!-- COUNTDOWN DISPLAY -->
+
+    <div class="timer-panel">
+
+        <div class="timer-line">
+
+            <span class="digits" id="centuries">0000</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="years">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="months">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="weeks">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="days">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="hours">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="minutes">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="seconds">00</span>
+            <span class="colon">:</span>
+
+            <span class="digits" id="milliseconds">000</span>
+
+        </div>
+
+        <div class="timer-labels">
+            <span>ASR</span>
+            <span>YIL</span>
+            <span>OY</span>
+            <span>HAFTA</span>
+            <span>KUN</span>
+            <span>SOAT</span>
+            <span>MINUT</span>
+            <span>SEKUND</span>
+            <span>MILLISEKUND</span>
+        </div>
+
+    </div>
+
+    <!-- UNIT BUTTONS -->
+
+    <div class="unit-selector">
+
+        <div class="unit-heading">
+            QOLGAN VAQTNI BIRLIKDA KO'RISH
+        </div>
+
+        <div class="unit-buttons">
+
+            <button class="unit-button active" data-unit="milliseconds">
+                Millisekund
+            </button>
+
+            <button class="unit-button" data-unit="seconds">
+                Sekund
+            </button>
+
+            <button class="unit-button" data-unit="minutes">
+                Minut
+            </button>
+
+            <button class="unit-button" data-unit="hours">
+                Soat
+            </button>
+
+            <button class="unit-button" data-unit="days">
+                Kun
+            </button>
+
+            <button class="unit-button" data-unit="weeks">
+                Hafta
+            </button>
+
+            <button class="unit-button" data-unit="months">
+                Oy
+            </button>
+
+            <button class="unit-button" data-unit="years">
+                Yil
+            </button>
+
+            <button class="unit-button" data-unit="centuries">
+                Asr
+            </button>
+
+        </div>
+
+        <div class="total-countdown">
+
+            <div class="total-value" id="totalValue">
+                0
+            </div>
+
+            <div class="total-unit" id="totalUnit">
+                MILLISEKUND
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="arrived" id="arrived">
+        ✦ TIME HAS ARRIVED ✦
+    </div>
+
+    <div class="button-area">
+        <button class="set-button" id="openModal">
+            ✦ KELAJAK VAQTINI BELGILASH
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    MADE UNDER THE MILKY WAY
+</footer>
+
+</div>
+
+<!-- DATE PICKER MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2>Future Time</h2>
+
+        <p>
+            Kelajakdagi muhim sanangiz va vaqtni belgilang.
+            Countdown shu vaqtgacha davom etadi.
+        </p>
+
+        <label for="dateInput">
+            Sana va vaqt
+        </label>
+
+        <input type="datetime-local" id="dateInput">
+
+        <div class="modal-buttons">
+
+            <button class="cancel-button" id="cancelModal">
+                Bekor qilish
+            </button>
+
+            <button class="save-button" id="saveDate">
+                Saqlash
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HELP MODAL -->
+
+<div class="help-modal" id="helpModal">
+
+    <div class="help-content">
+
+        <button class="help-close" id="closeHelp">
+            ×
+        </button>
+
+        <h2 id="helpTitle">
+            Sayt qanday ishlaydi?
+        </h2>
+
+        <div class="help-language-tabs">
+
+            <button class="help-language active" data-lang="uz">
+                O'zbek
+            </button>
+
+            <button class="help-language" data-lang="en">
+                English
+            </button>
+
+            <button class="help-language" data-lang="ru">
+                Русский
+            </button>
+
+        </div>
+
+        <div class="help-copy" id="helpCopy"></div>
+
+    </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Default countdown: 2027-yil 25-avgust, 00:00
+let targetTime = new Date(
+    2027, 7, 25, 0, 0, 0, 0
+).getTime();
+
+function pad(value, length = 2) {
+    return String(value).padStart(length, "0");
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString("uz-UZ", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+}
+
+// Kalendar oylarini to'g'ri qo'shish
+function addCalendarMonths(date, months) {
+    const result = new Date(date);
+    const originalDay = result.getDate();
+
+    result.setDate(1);
+    result.setMonth(result.getMonth() + months);
+
+    const lastDay = new Date(
+        result.getFullYear(),
+        result.getMonth() + 1,
+        0
+    ).getDate();
+
+    result.setDate(Math.min(originalDay, lastDay));
+
+    return result;
+}
+
+// Kalendar oylar farqi
+function calendarDifference(start, end) {
+    if (end <= start) return 0;
+
+    let totalMonths =
+        (end.getFullYear() - start.getFullYear()) * 12 +
+        (end.getMonth() - start.getMonth());
+
+    while (
+        totalMonths > 0 &&
+        addCalendarMonths(start, totalMonths) > end
+    ) {
+        totalMonths--;
+    }
+
+    return Math.max(0, totalMonths);
+}
+
+// MAIN COUNTDOWN
+function updateCountdown() {
+
+    const now = new Date();
+    const nowTime = now.getTime();
+
+    $("currentTime").textContent =
+        pad(now.getHours()) + ":" +
+        pad(now.getMinutes()) + ":" +
+        pad(now.getSeconds());
+
+    $("currentDate").textContent = formatDate(now);
+
+    const target = new Date(targetTime);
+
+    $("targetDate").textContent =
+        formatDate(target) + " • " +
+        pad(target.getHours()) + ":" +
+        pad(target.getMinutes());
+
+    const difference = Math.max(
+        0,
+        targetTime - nowTime
+    );
+
+    $("arrived").classList.toggle(
+        "active",
+        difference === 0
+    );
+
+    // Asr, yil va oy
+    const totalMonths = calendarDifference(now, target);
+
+    const centuries = Math.floor(totalMonths / 1200);
+
+    const years = Math.floor(
+        (totalMonths % 1200) / 12
+    );
+
+    const months = totalMonths % 12;
+
+    // Kalendar oylaridan keyingi qolgan vaqt
+    const calendarEnd = addCalendarMonths(
+        now,
+        totalMonths
+    );
+
+    let remaining = Math.max(
+        0,
+        targetTime - calendarEnd.getTime()
+    );
+
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+    const dayMs = 24 * 60 * 60 * 1000;
+    const hourMs = 60 * 60 * 1000;
+    const minuteMs = 60 * 1000;
+    const secondMs = 1000;
+
+    const weeks = Math.floor(remaining / weekMs);
+    remaining %= weekMs;
+
+    const days = Math.floor(remaining / dayMs);
+    remaining %= dayMs;
+
+    const hours = Math.floor(remaining / hourMs);
+    remaining %= hourMs;
+
+    const minutes = Math.floor(remaining / minuteMs);
+    remaining %= minuteMs;
+
+    const seconds = Math.floor(remaining / secondMs);
+    const milliseconds = remaining % secondMs;
+
+    $("centuries").textContent = pad(centuries, 4);
+    $("years").textContent = pad(years, 2);
+    $("months").textContent = pad(months, 2);
+    $("weeks").textContent = pad(weeks, 2);
+    $("days").textContent = pad(days, 2);
+    $("hours").textContent = pad(hours, 2);
+    $("minutes").textContent = pad(minutes, 2);
+    $("seconds").textContent = pad(seconds, 2);
+    $("milliseconds").textContent = pad(milliseconds, 3);
+}
+
+// 9 TA VAQT BIRLIGI
+let selectedUnit = "milliseconds";
+
+const unitInfo = {
+    milliseconds: {
+        label: "MILLISEKUND",
+        factor: 1,
+        decimals: 0
+    },
+
+    seconds: {
+        label: "SEKUND",
+        factor: 1000,
+        decimals: 3
+    },
+
+    minutes: {
+        label: "MINUT",
+        factor: 60000,
+        decimals: 5
+    },
+
+    hours: {
+        label: "SOAT",
+        factor: 3600000,
+        decimals: 6
+    },
+
+    days: {
+        label: "KUN",
+        factor: 86400000,
+        decimals: 7
+    },
+
+    weeks: {
+        label: "HAFTA",
+        factor: 604800000,
+        decimals: 8
+    },
+
+    months: {
+        label: "OY",
+        factor: 2629746000,
+        decimals: 9
+    },
+
+    years: {
+        label: "YIL",
+        factor: 31556952000,
+        decimals: 10
+    },
+
+    centuries: {
+        label: "ASR",
+        factor: 3155695200000,
+        decimals: 11
+    }
+};
+
+// Tanlangan birlikda jami qolgan vaqt
+function updateTotalCountdown() {
+
+    const remainingMs = Math.max(
+        0,
+        targetTime - Date.now()
+    );
+
+    const info = unitInfo[selectedUnit];
+
+    const value = remainingMs / info.factor;
+
+    const formatted = value.toLocaleString("en-US", {
+        minimumFractionDigits: info.decimals,
+        maximumFractionDigits: info.decimals,
+        useGrouping: true
+    });
+
+    $("totalValue").textContent = formatted;
+    $("totalUnit").textContent = info.label;
+}
+
+// Tugmalarni boshqarish
+document.querySelectorAll(".unit-button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedUnit = button.dataset.unit;
+
+        document.querySelectorAll(".unit-button").forEach(item => {
+            item.classList.toggle(
+                "active",
+                item === button
+            );
+        });
+
+        updateTotalCountdown();
+    });
+
+});
+
+// DATE MODAL
+$("openModal").addEventListener("click", () => {
+
+    const date = new Date(targetTime);
+
+    const localDate = new Date(
+        date.getTime() -
+        date.getTimezoneOffset() * 60000
+    );
+
+    $("dateInput").value =
+        localDate.toISOString().slice(0, 16);
+
+    $("modal").classList.add("active");
+});
+
+function closeModal() {
+    $("modal").classList.remove("active");
+}
+
+$("cancelModal").addEventListener("click", closeModal);
+
+$("modal").addEventListener("click", event => {
+    if (event.target === $("modal")) {
+        closeModal();
+    }
+});
+
+// Sana saqlash
+$("saveDate").addEventListener("click", () => {
+
+    const value = $("dateInput").value;
+
+    if (!value) {
+        alert("Iltimos, sana va vaqtni tanlang!");
+        return;
+    }
+
+    const selectedTime = new Date(value).getTime();
+
+    if (
+        !Number.isFinite(selectedTime) ||
+        selectedTime <= Date.now()
+    ) {
+        alert("Kelajakdagi vaqtni tanlang!");
+        return;
+    }
+
+    targetTime = selectedTime;
+
+    closeModal();
+
+    updateCountdown();
+    updateTotalCountdown();
+});
+
+// HELP: 3 TIL
+const helpTranslations = {
+
+    uz: {
+        title: "Sayt qanday ishlaydi?",
+        html: `
+            <h3>Sayt qanday ishlaydi?</h3>
+
+            <p>
+                <b>Hozirgi vaqt:</b>
+                sahifaning yuqori qismida qurilmangizning
+                mahalliy vaqti va sanasi ko'rsatiladi.
+            </p>
+
+            <p>
+                <b>Kelajak vaqtini belgilash:</b>
+                “Kelajak vaqtini belgilash” tugmasini bosing.
+                Sana va vaqtni tanlang, so'ng “Saqlash”ni bosing.
+            </p>
+
+            <p>
+                <b>Countdown:</b>
+                asosiy qatorda asr, yil, oy, hafta, kun,
+                soat, minut, sekund va millisekund qoldig'i
+                ko'rsatiladi.
+            </p>
+
+            <p>
+                <b>9 ta birlik tugmasi:</b>
+                tugmalardan birini bosib, qolgan jami vaqtni
+                millisekund, sekund, minut, soat, kun, hafta,
+                oy, yil yoki asrda ko'rishingiz mumkin.
+            </p>
+
+            <p>
+                <b>Hisob:</b>
+                tanlangan birlikdagi raqamlar kelajakdagi
+                vaqt kelgunicha teskari sanaydi.
+            </p>
+        `
+    },
+
+    en: {
+        title: "How does the site work?",
+        html: `
+            <h3>How does the site work?</h3>
+
+            <p>
+                <b>Current time:</b>
+                your device's local date and time are
+                displayed live near the top of the page.
+            </p>
+
+            <p>
+                <b>Set a future date:</b>
+                click “Set Future Time”, choose a date
+                and time, then press “Save”.
+            </p>
+
+            <p>
+                <b>Countdown:</b>
+                the main display shows remaining centuries,
+                years, months, weeks, days, hours,
+                minutes, seconds and milliseconds.
+            </p>
+
+            <p>
+                <b>9 unit buttons:</b>
+                choose milliseconds, seconds, minutes,
+                hours, days, weeks, months, years or centuries
+                to display the entire remaining time
+                in that unit.
+            </p>
+
+            <p>
+                <b>Countdown:</b>
+                the selected value decreases until
+                the target date and time arrives.
+            </p>
+        `
+    },
+
+    ru: {
+        title: "Как работает сайт?",
+        html: `
+            <h3>Как работает сайт?</h3>
+
+            <p>
+                <b>Текущее время:</b>
+                в верхней части страницы отображаются
+                местные дата и время вашего устройства.
+            </p>
+
+            <p>
+                <b>Выбор будущей даты:</b>
+                нажмите «Указать будущее время»,
+                выберите дату и время, затем нажмите «Сохранить».
+            </p>
+
+            <p>
+                <b>Обратный отсчёт:</b>
+                основной экран показывает оставшиеся века,
+                годы, месяцы, недели, дни, часы,
+                минуты, секунды и миллисекунды.
+            </p>
+
+            <p>
+                <b>9 кнопок единиц:</b>
+                выберите миллисекунды, секунды, минуты,
+                часы, дни, недели, месяцы, годы или века,
+                чтобы увидеть весь остаток в выбранной единице.
+            </p>
+
+            <p>
+                <b>Отсчёт:</b>
+                выбранное значение уменьшается,
+                пока не наступит указанное время.
+            </p>
+        `
+    }
+
+};
+
+function setHelpLanguage(language) {
+
+    const content = helpTranslations[language];
+
+    $("helpTitle").textContent = content.title;
+    $("helpCopy").innerHTML = content.html;
+
+    document.querySelectorAll(".help-language").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.lang === language
+        );
+
+    });
+}
+
+function openHelp() {
+    $("helpModal").classList.add("active");
+    setHelpLanguage("uz");
+}
+
+function closeHelp() {
+    $("helpModal").classList.remove("active");
+}
+
+$("openHelp").addEventListener("click", openHelp);
+$("closeHelp").addEventListener("click", closeHelp);
+
+$("helpModal").addEventListener("click", event => {
+
+    if (event.target === $("helpModal")) {
+        closeHelp();
+    }
+
+});
+
+document.querySelectorAll(".help-language").forEach(button => {
+
+    button.addEventListener("click", () => {
+        setHelpLanguage(button.dataset.lang);
+    });
+
+});
+
+// ESC tugmasi bilan oynalarni yopish
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeModal();
+        closeHelp();
+    }
+
+});
+
+// SAYTNI ISHGA TUSHIRISH
+updateCountdown();
+updateTotalCountdown();
+
+// Vaqtni har 50 millisekundda yangilash
+setInterval(() => {
+    updateCountdown();
+    updateTotalCountdown();
+}, 50);
+
+</script>
+
+</body>
+</html>
